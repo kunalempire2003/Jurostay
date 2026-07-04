@@ -1,8 +1,7 @@
 package com.devilprojects.projects.jurostay.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
@@ -17,6 +16,9 @@ import java.time.LocalDateTime;
         name = "unique_hotel_room_date",
         columnNames = {"hotel_id","room_id","date"}
 ))
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Inventory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,7 +50,7 @@ public class Inventory {
     private String city;
 
     @Column(nullable = false)
-    private Boolean active;
+    private Boolean closed;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
